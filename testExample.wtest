@@ -1,9 +1,136 @@
-import example.pepita
+import armas.*
+import gladiador.*
 
-describe "group of tests for pepita" {
+describe "Mirmillones" {
 
-  test "pepita has initial energy" {
-    assert.equals(100, pepita.energy())
+  test "poder de ataque" {
+    var espada = new ArmasDeFilo(
+      filo = 1,
+      longitud = 50
+    )
+
+    var gladiador = new Mirmillones(
+      fuerza = 20,
+      arma = espada,
+      armadura = casco
+    )
+
+    assert.equals(70, gladiador.poderDeAtaque())
   }
+}
+test "defensa con casco" {
 
+  var espada = new ArmasDeFilo(
+    filo = 1,
+    longitud = 50
+  )
+
+  var gladiador = new Mirmillones(
+    fuerza = 20,
+    arma = espada,
+    armadura = casco
+  )
+
+  assert.equals(25, gladiador.defenza())
+}
+
+test "defensa con escudo" {
+
+  var espada = new ArmasDeFilo(
+    filo = 1,
+    longitud = 50
+  )
+
+  var gladiador = new Mirmillones(
+    fuerza = 20,
+    arma = espada,
+    armadura = escudo
+  )
+
+  assert.equals(21.5, gladiador.defenza())
+}
+describe "Dimachaerus" {
+
+  test "poder de ataque" {
+
+    var espada = new ArmasDeFilo(
+      filo = 1,
+      longitud = 50
+    )
+
+    var daga = new ArmasDeFilo(
+      filo = 1,
+      longitud = 10
+    )
+
+    var gladiador = new Dimachaerus(
+      destreza = 20
+    )
+
+    gladiador.agregarArma(espada)
+    gladiador.agregarArma(daga)
+
+    assert.equals(70, gladiador.poderDeAtaque())
+  }
+}
+test "defensa dimachaerus" {
+
+  var gladiador = new Dimachaerus(
+    destreza = 20
+  )
+
+  assert.equals(10, gladiador.defenza())
+}
+describe "Ataques" {
+
+  test "mirmillon ataca dimachaerus" {
+
+    var espada = new ArmasDeFilo(
+      filo = 1,
+      longitud = 50
+    )
+
+    var mirmillon = new Mirmillones(
+      fuerza = 20,
+      arma = espada,
+      armadura = casco
+    )
+
+    var dimachaerus = new Dimachaerus(
+      destreza = 20
+    )
+
+    mirmillon.atacarA(dimachaerus)
+
+    assert.equals(40, dimachaerus.vida())
+  }
+}
+test "pelea genera contraataque" {
+
+  var espada = new ArmasDeFilo(
+    filo = 1,
+    longitud = 50
+  )
+
+  var mirmillon = new Mirmillones(
+    fuerza = 20,
+    arma = espada,
+    armadura = casco
+  )
+
+  var dimachaerus = new Dimachaerus(
+    destreza = 20
+  )
+
+  dimachaerus.agregarArma(
+    new ArmasDeFilo(
+      filo = 1,
+      longitud = 20
+    )
+  )
+
+  mirmillon.pelearCon(dimachaerus)
+
+  assert.that(mirmillon.vida() < 100)
+  assert.that(dimachaerus.vida() < 100)
 }

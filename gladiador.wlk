@@ -17,6 +17,7 @@ class Gladiador {
         self.atacarA(unGladiador)
         unGladiador.atacarA(self)
     }
+    method puedeCombatir() = vida > 0
 }
 
 class Mirmillones inherits Gladiador{

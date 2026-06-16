@@ -1,4 +1,3 @@
-import gladiador.*
 
 class Arma{
    method valorDeAtaque() 

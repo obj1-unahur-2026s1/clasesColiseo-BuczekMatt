@@ -1,5 +1,6 @@
 import armas.*
 import gladiador.*
+import coliseo.*
 
 describe "Mirmillones" {
 
@@ -133,4 +134,35 @@ test "pelea genera contraataque" {
 
   assert.that(mirmillon.vida() < 100)
   assert.that(dimachaerus.vida() < 100)
+}
+test "combatir aumenta cantidad de peleas" {
+
+    var grupo1 = new Grupo(nombre = "Grupo1")
+    var grupo2 = new Grupo(nombre = "Grupo2")
+
+    var gladiador1 = new Mirmillones(
+        fuerza = 20,
+        arma = new ArmasDeFilo(
+            filo = 1,
+            longitud = 50
+        ),
+        armadura = casco
+    )
+
+    var gladiador2 = new Mirmillones(
+        fuerza = 15,
+        arma = new ArmasDeFilo(
+            filo = 1,
+            longitud = 40
+        ),
+        armadura = casco
+    )
+
+    grupo1.agregarMiembro(gladiador1)
+    grupo2.agregarMiembro(gladiador2)
+
+    grupo1.combatirContra(grupo2)
+
+    assert.equals(1, grupo1.cantidadDePeleas())
+    assert.equals(1, grupo2.cantidadDePeleas())
 }

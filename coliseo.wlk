@@ -3,8 +3,13 @@ import gladiador.*
 object coliseo {
     method organizarCombate(grupo1, grupo2) {
         grupo1.combatirContra(grupo2)
+    } 
+    method curar(unGladiador) {
+        unGladiador.curarse()
     }
-    //falta curar gladiador y grupo 
+    method curarGrupo(unGrupo) {
+        unGrupo.miembros().forEach({ g =>g.curarse()})
+    }
 }
 
 class Grupo {
@@ -12,6 +17,9 @@ class Grupo {
     var cantidadDePeleas = 0
     const miembros = []
 
+    method miembros() = miembros
+    method nombre() = nombre
+    method cantidadDePeleas() = cantidadDePeleas
     method agregarMiembro(unGladiador) {
       miembros.add(unGladiador)
     }

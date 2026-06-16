@@ -1,4 +1,5 @@
 import armas.*
+import coliseo.*
 
 class Gladiador {
     var vida = 100
@@ -18,6 +19,10 @@ class Gladiador {
         unGladiador.atacarA(self)
     }
     method puedeCombatir() = vida > 0
+    method crearGrupoCon(otroGladiador)
+    method curarse() {
+        vida = 100
+    }
 }
 
 class Mirmillones inherits Gladiador{
@@ -35,6 +40,14 @@ class Mirmillones inherits Gladiador{
     }
     override method defenza() {
       return armadura.puntosDeArmaduraPara(self) + self.destreza()
+    }
+    override method crearGrupoCon(otroGladiador) {
+        var grupo = new Grupo(nombre = "mirmillolandia")
+
+        grupo.agregarMiembro(self)
+        grupo.agregarMiembro(otroGladiador)
+
+        return grupo
     }
 
 }
@@ -56,6 +69,18 @@ class Dimachaerus inherits Gladiador{
     }
     override method defenza() {
       return self.destreza()/2
+    }
+    override method crearGrupoCon(otroGladiador) {
+
+    var nombreGrupo =
+        "D-" + (self.poderDeAtaque() + otroGladiador.poderDeAtaque())
+
+        var grupo = new Grupo(nombre = nombreGrupo)
+
+        grupo.agregarMiembro(self)
+        grupo.agregarMiembro(otroGladiador)
+
+        return grupo
     }
     
 }
